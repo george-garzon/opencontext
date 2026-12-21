@@ -3,20 +3,14 @@ export function MemoryMark(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       width="27"
-      height="29"
-      viewBox="0 0 28 30"
-      fill="none"
+      height="27"
+      viewBox="0 0 64 64"
+      fill="currentColor"
       aria-hidden="true"
       {...props}
     >
-      <path d="m14 2 12 6.5L14 15 2 8.5 14 2Z" fill="currentColor" />
-      <path
-        d="m2 14.5 12 6.4 12-6.4M2 21l12 6.5L26 21"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <path d="M28 6H48Q58 6 58 16V32H48V19Q48 16 45 16H28Q24 16 24 20V26H14V20Q14 6 28 6Z" />
+      <path d="M16 22H39Q50 22 50 33V37H40V35Q40 32 37 32H19Q16 32 16 35V45Q16 48 19 48H37Q40 48 40 45V43H50V47Q50 58 39 58H16Q6 58 6 48V32Q6 22 16 22Z" />
     </svg>
   );
 }

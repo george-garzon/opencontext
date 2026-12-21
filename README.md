@@ -58,9 +58,7 @@ Remaining before a public release: real-client compatibility matrix, supported m
 
 See [architecture](docs/architecture.md), [integrations](docs/integrations.md), [privacy](docs/privacy.md), [threat model](docs/threat-model.md), and [validation](docs/validation.md).
 
-## References and license
-
-The [OpenUsage repository](https://github.com/robinebers/openusage), [website](https://www.openusage.ai/), [MIT license](https://github.com/robinebers/openusage/blob/main/LICENSE), [trademark policy](https://github.com/robinebers/openusage/blob/main/TRADEMARK.md), package manifest, and native application entry point were reviewed as references. No OpenUsage code, brand assets, mascot, or marketing copy is included. OpenContext is an independent working name, not a cleared trademark.
+## License
 
 MIT; see [LICENSE](LICENSE).
 

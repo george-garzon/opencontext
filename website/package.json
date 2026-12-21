@@ -3,13 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "NEXT_TELEMETRY_DISABLED=1 next dev --hostname 127.0.0.1",
+    "dev": "NEXT_TELEMETRY_DISABLED=1 next dev --webpack --hostname 127.0.0.1",
     "build": "NEXT_TELEMETRY_DISABLED=1 next build --webpack",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
     "preview": "node scripts/serve.mjs",
     "format": "prettier --write app components tests scripts *.ts *.mjs package.json tsconfig.json README.md",
-    "format:check": "prettier --check app components tests scripts *.ts *.mjs package.json tsconfig.json README.md"
+    "format:check": "prettier --check app components tests scripts *.ts *.mjs package.json tsconfig.json README.md",
+    "prestart": "npm run build",
+    "start": "node scripts/serve.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.577.0",

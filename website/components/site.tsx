@@ -12,7 +12,6 @@ import {
   Folder,
   GitBranch,
   Github,
-  HardDrive,
   LockKeyhole,
   Menu,
   MessageSquare,
@@ -21,11 +20,18 @@ import {
   ShieldCheck,
   Sparkles,
   Terminal,
+  Sun,
+  Moon,
+  Clock3,
   X,
 } from "lucide-react";
 import { AppleMark, MemoryMark, Wordmark } from "./brand";
 import { Dialog } from "./dialog";
 import { ProductPreview } from "./product-preview";
+import { Footer } from "./site-footer";
+import { ClosingCTA } from "./closing-cta";
+import { IntegrationCarousel } from "./integration-carousel";
+export { Footer };
 export const repository = "https://github.com/george-garzon/opencontext";
 const buildCommand =
   "git clone https://github.com/george-garzon/opencontext.git\ncd opencontext\n./scripts/package.sh --universal\nopen artifacts/OpenContext.app";
@@ -54,16 +60,33 @@ const questions = [
 export function Header({
   onGetStarted,
   compact = false,
+  previewSummary = { saved: 3, pending: 2 },
 }: {
   onGetStarted?: () => void;
   compact?: boolean;
+  previewSummary?: { saved: number; pending: number };
 }) {
   const [mobile, setMobile] = useState(false);
+  const [daylight, setDaylight] = useState(true);
+  function toggleAppearance() {
+    const next = !daylight;
+    setDaylight(next);
+    document.documentElement.dataset.appearance = next ? "day" : "night";
+  }
   return (
     <header className="site-header">
       <div className="container nav-inner">
         <a href="/" aria-label="OpenContext home">
           <Wordmark />
+        </a>
+        <a
+          className="header-repository"
+          href={repository}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <Github size={16} />
+          <span>GitHub</span>
         </a>
         <nav
           className={mobile ? "main-nav is-open" : "main-nav"}
@@ -84,25 +107,39 @@ export function Header({
           <a href="/docs/">
             Docs <ArrowUpRight size={11} />
           </a>
-          <a
-            className="nav-github"
-            href={repository}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Github size={15} />
-            GitHub
-          </a>
         </nav>
         <div className="nav-actions">
-          {onGetStarted ? (
-            <button className="nav-download" onClick={onGetStarted}>
-              Get for Mac <ArrowDown size={13} />
+          <button
+            className="appearance-toggle"
+            onClick={toggleAppearance}
+            aria-label={
+              daylight
+                ? "Switch header to dark appearance"
+                : "Switch header to light appearance"
+            }
+            aria-pressed={daylight}
+          >
+            {daylight ? <Moon size={17} /> : <Sun size={17} />}
+          </button>
+          <a
+            className="header-memory-reading"
+            href={compact ? "/#demo" : "#demo"}
+            aria-label={`Open sample preview: ${previewSummary.saved} approved memories and ${previewSummary.pending} pending review`}
+          >
+            <span className="header-demo-label">DEMO</span>
+            <MemoryMark width="14" height="16" />
+            <strong>{previewSummary.saved} saved</strong>
+            <span className="header-reading-divider" />
+            <Clock3 size={13} />
+            <span>{previewSummary.pending} to review</span>
+          </a>
+          <span className="header-clock" aria-label="Sample menu bar time">
+            10:52 AM
+          </span>
+          {onGetStarted && (
+            <button className="header-get-started" onClick={onGetStarted}>
+              Get for Mac <ArrowDown size={12} />
             </button>
-          ) : (
-            <a className="nav-download" href="/#get-started">
-              Get for Mac <ArrowDown size={13} />
-            </a>
           )}
           <button
             className="mobile-menu icon-button"
@@ -115,35 +152,6 @@ export function Header({
         </div>
       </div>
     </header>
-  );
-}
-export function Footer() {
-  return (
-    <footer className="site-footer container">
-      <div>
-        <a href="/" aria-label="OpenContext home">
-          <Wordmark />
-        </a>
-        <p>A little context. A lot less repeating.</p>
-      </div>
-      <div className="footer-links">
-        <a href="/docs/">Documentation</a>
-        <a href="/docs/#privacy">Privacy</a>
-        <a
-          href={`${repository}/blob/main/SECURITY.md`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Security
-        </a>
-        <a href={repository} target="_blank" rel="noreferrer">
-          GitHub <ArrowUpRight size={12} />
-        </a>
-      </div>
-      <span className="footer-signoff">
-        Built for your Mac. Made to be yours.
-      </span>
-    </footer>
   );
 }
 function GetStartedDialog({
@@ -238,97 +246,94 @@ function GetStartedDialog({
 }
 export function HomePage() {
   const [getStarted, setGetStarted] = useState(false);
-  const [announcement, setAnnouncement] = useState(true);
+  const [previewSummary, setPreviewSummary] = useState({
+    saved: 3,
+    pending: 2,
+  });
   const openDownload = () => setGetStarted(true);
   return (
     <>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      {announcement && (
-        <div className="announcement">
-          <a href="/docs/">
-            <span className="tiny-pill">HELLO, WORLD</span>A shared memory for
-            your favorite coding agents.
-            <ArrowRight size={13} />
-          </a>
-          <button
-            onClick={() => setAnnouncement(false)}
-            aria-label="Dismiss announcement"
-          >
-            <X size={13} />
-          </button>
-        </div>
-      )}
-      <Header onGetStarted={openDownload} />
+      <Header onGetStarted={openDownload} previewSummary={previewSummary} />
       <main id="main">
-        <section className="hero container" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <div className="eyebrow">
-              <span />
-              ONE MEMORY. EVERY AI.
-            </div>
-            <h1 id="hero-title">
-              Your AI
-              <br />
-              should
-              <br />
-              <em>remember.</em>
-            </h1>
-            <p className="hero-description">
-              Carry project knowledge between AI coding tools, without sending
-              your memory to another cloud.
-            </p>
-            <div className="hero-buttons">
-              <button
-                className="button button-dark button-large"
-                onClick={openDownload}
-              >
-                <AppleMark />
-                Get OpenContext <ArrowDown size={16} />
-              </button>
+        <div className="hero-bleed">
+          <section className="hero container" aria-labelledby="hero-title">
+            <div className="hero-copy">
+              <div className="eyebrow">
+                <span />
+                ONE MEMORY. EVERY AI.
+              </div>
+              <h1 id="hero-title">
+                Your AI should
+                <br />
+                <em>remember.</em>
+              </h1>
+              <p className="hero-description">
+                Carry project knowledge between AI coding tools, without sending
+                your memory to another cloud.
+              </p>
+              <div className="hero-buttons">
+                <button
+                  className="button button-dark button-large"
+                  onClick={openDownload}
+                >
+                  <AppleMark />
+                  Get OpenContext <ArrowDown size={16} />
+                </button>
+                <a
+                  className="button button-source"
+                  href={repository}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Github size={18} />
+                  View on GitHub <ArrowUpRight size={13} />
+                </a>
+              </div>
+              <div className="hero-meta">
+                <span>Free & open source</span>
+                <i />
+                <span>macOS 15+</span>
+                <i />
+                <span>Local first</span>
+              </div>
               <a
-                className="button button-source"
-                href={repository}
-                target="_blank"
-                rel="noreferrer"
+                href="#demo"
+                className="demo-hint"
+                onClick={() =>
+                  setTimeout(
+                    () =>
+                      document
+                        .querySelector<HTMLButtonElement>(
+                          '.panel-tabs button[role="tab"]',
+                        )
+                        ?.focus({ preventScroll: true }),
+                    450,
+                  )
+                }
               >
-                <Github size={18} />
-                View on GitHub <ArrowUpRight size={13} />
+                <span>
+                  <ArrowUpRight size={13} />
+                </span>
+                Go on, try the preview.
               </a>
             </div>
-            <div className="hero-meta">
-              <span>Free & open source</span>
-              <i />
-              <span>macOS 15+</span>
-              <i />
-              <span>Local first</span>
+            <div className="hero-artwork">
+              <img
+                src="/images/memory-archive.png"
+                alt="Frosted archive holding a highlighted lavender memory card"
+                width={1536}
+                height={1024}
+                fetchPriority="high"
+                decoding="async"
+              />
             </div>
-            <a
-              href="#demo"
-              className="demo-hint"
-              onClick={() =>
-                setTimeout(
-                  () =>
-                    document
-                      .querySelector<HTMLButtonElement>(
-                        '.panel-tabs button[role="tab"]',
-                      )
-                      ?.focus({ preventScroll: true }),
-                  450,
-                )
-              }
-            >
-              <span>
-                <ArrowUpRight size={13} />
-              </span>
-              Go on, try the preview.
-            </a>
-          </div>
-          <ProductPreview />
-        </section>
+          </section>
+        </div>
         <section
-          className="compatibility container"
+          className="compatibility compatibility-wide"
           aria-label="Integration development status"
         >
           <div className="compatibility-label">
@@ -336,29 +341,49 @@ export function HomePage() {
             <br />
             <strong>YOUR CONTEXT STAYS.</strong>
           </div>
-          <div className="compatibility-tools">
-            <span className="compatible-tool">
-              <span className="claude-wordmark">✳</span>Claude Code
-              <small>MCP preview</small>
-            </span>
-            <span className="compatible-tool">
-              <Terminal size={21} />
-              Codex<small>MCP preview</small>
-            </span>
-            <span className="compatible-tool planned-tool">
-              <Code2 size={22} />
-              Cursor<small>Planned</small>
-            </span>
-            <span className="compatible-tool">
-              <span className="mcp-symbol">⌁</span>MCP
-              <small>Open protocol</small>
-            </span>
-          </div>
+          <IntegrationCarousel />
           <p>
-            Client setup is in preview.
-            <br />
+            Client setup is in preview. <br />
             Real-client verification is ongoing.
           </p>
+        </section>
+        <section
+          className="demo-showcase container"
+          aria-labelledby="demo-title"
+        >
+          <div className="demo-showcase-copy">
+            <div className="eyebrow">RIGHT IN YOUR MENU BAR</div>
+            <h2 id="demo-title">
+              A home for every
+              <br />
+              <em>important detail.</em>
+            </h2>
+            <p>
+              Review what your agents suggest. Find the decision you need. Keep
+              your project knowledge close, without another dashboard to manage.
+            </p>
+            <ul>
+              <li>
+                <Check size={16} />A separate memory for each project
+              </li>
+              <li>
+                <Check size={16} />
+                Your approval before a memory is shared
+              </li>
+              <li>
+                <Check size={16} />
+                Local search, ready when you are
+              </li>
+            </ul>
+            <a className="text-link" href="/docs/">
+              See how to get started <ArrowRight size={15} />
+            </a>
+            <small>
+              This interactive preview uses sample data. Your real memories stay
+              in the native app.
+            </small>
+          </div>
+          <ProductPreview onSummaryChange={setPreviewSummary} />
         </section>
         <section
           className="features-section container section-space"
@@ -390,34 +415,15 @@ export function HomePage() {
                 Save a decision with one agent. Retrieve it with another. Your
                 project knowledge has a home beyond the chat.
               </p>
-              <div className="context-flow">
-                <div className="flow-agent">
-                  <span className="claude-symbol">✳</span>
-                  <span>Claude Code</span>
-                </div>
-                <div className="flow-connector">
-                  <i />
-                  <i />
-                  <i />
-                </div>
-                <div className="flow-memory">
-                  <MemoryMark width="26" height="29" />
-                  <span>Project memory</span>
-                  <small>
-                    <Check size={10} />
-                    Approved by you
-                  </small>
-                </div>
-                <div className="flow-connector">
-                  <i />
-                  <i />
-                  <i />
-                </div>
-                <div className="flow-agent">
-                  <Terminal size={23} />
-                  <span>Codex</span>
-                </div>
-              </div>
+              <img
+                className="shared-memory-artwork"
+                src="/images/shared-memory.png"
+                alt="Three coding tool tiles connected to a shared archive of memory cards"
+                width={1254}
+                height={1254}
+                loading="lazy"
+                decoding="async"
+              />
               <span className="visual-caption">
                 Explicit MCP retrieval. Shared with your permission.
               </span>
@@ -608,28 +614,15 @@ export function HomePage() {
           id="privacy"
         >
           <div className="privacy-illustration" aria-hidden="true">
-            <div className="privacy-grid" />
-            <div className="privacy-orbit">
-              <span />
-              <span />
-              <span />
-            </div>
-            <div className="privacy-home">
-              <div className="privacy-home-mark">
-                <MemoryMark width="46" height="50" />
-              </div>
-              <div className="privacy-home-lock">
-                <LockKeyhole size={20} />
-              </div>
-            </div>
-            <span className="privacy-label label-one">
-              <HardDrive size={13} />
-              Stored locally
-            </span>
-            <span className="privacy-label label-two">
-              <ShieldCheck size={13} />
-              Shared deliberately
-            </span>
+            <img
+              className="privacy-artwork"
+              src="/images/private-memory.png"
+              alt=""
+              width={1254}
+              height={1254}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <div className="privacy-copy">
             <div className="eyebrow">YOUR CONTEXT. YOUR CALL.</div>
@@ -720,39 +713,7 @@ export function HomePage() {
             ))}
           </div>
         </section>
-        <section className="get-started-section" id="get-started">
-          <div className="container">
-            <span className="end-icon">
-              <MemoryMark width="29" height="32" />
-            </span>
-            <div className="eyebrow">
-              LESS CONTEXT SWITCHING. MORE CONTEXT KEEPING.
-            </div>
-            <h2>
-              Your next chat
-              <br />
-              deserves a <em>head start.</em>
-            </h2>
-            <p>One memory. Every AI. Right in your menu bar.</p>
-            <button
-              className="button button-dark button-large"
-              onClick={openDownload}
-            >
-              <AppleMark />
-              Get OpenContext for Mac <ArrowDown size={16} />
-            </button>
-            <div className="hero-meta">
-              <span>Free & open source</span>
-              <i />
-              <span>macOS 15+</span>
-              <i />
-              <span>Developer preview</span>
-            </div>
-            <a href="/docs/" className="end-docs">
-              Or take a look around the docs <ArrowUpRight size={12} />
-            </a>
-          </div>
-        </section>
+        <ClosingCTA onGetStarted={openDownload} />
       </main>
       <Footer />
       <GetStartedDialog

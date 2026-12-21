@@ -18,3 +18,15 @@ Not verified: installed Claude Code/Codex configurations or actual provider sess
 The Next.js/React/Tailwind website was implemented with a static homepage, documentation route, source-build dialog, labeled native screenshot, and interactive in-page fixtures. Production build and TypeScript checks passed. Ten Playwright checks passed, covering demo state changes, project isolation in the preview, memory search/approval/removal, privacy/pause, dialog focus and Escape behavior, docs navigation, runtime errors, responsive layouts at 375/768/1440 px, and automated WCAG AA scans on the homepage, docs, and setup dialog. No horizontal page overflow was detected at those widths. Desktop and phone screenshots were visually inspected.
 
 This website does not connect to the native service or expose real project memory. Preview changes are ephemeral and reset on reload. The Mac CTA supplies source-build commands; no unverified download or release is advertised. Static output is in the ignored `website/out/` directory. Browser screenshots/reports stay in ignored `website/test-results/`. Browser verification used a locally cached Chromium executable outside the agent sandbox. Automated accessibility results do not replace a full manual accessibility audit.
+
+## Website interface validation
+
+The website uses a menu-bar-style header, a light neutral palette, self-hosted OpenRunde Regular/Medium/Semibold/Bold fonts, original SVG artwork, and rounded content panels. The font's SIL Open Font License is retained beside the font files. Header readings track fixture-state changes, and its appearance toggle is covered by a browser check.
+
+Desktop type uses a 36/40 hero, 30/36 section and CTA headings, 18/28 introductory text, 16/24 body text, and 14/17.5 controls and footer links. The closing CTA contains original decorative sample-memory cards; the footer provides grouped resource navigation. Small text on lavender uses a stronger neutral foreground role for accessible contrast. See [design system](design-system.md).
+
+The optimized build, TypeScript, and formatting checks passed. All 12 Playwright checks passed, including the closing-CTA/footer navigation check, automated accessibility scans, header appearance and fixture-state changes, and layouts at 375/768/1440px. Font rendering was checked in the browser.
+
+## Landing-page artwork integration
+
+Added four user-supplied transparent PNGs for the hero, shared-memory feature, privacy section, and closing CTA. Original file data and transparency were preserved. The interactive preview now has a separate section below the hero/integration strip. The artwork was inspected in Chromium at 1440px and 375px, with successful image decoding confirmed for visible assets; the decorative CTA image remains hidden and unloaded on the phone layout. The production build, TypeScript, and all 12 browser/accessibility checks passed after integration.

@@ -6,8 +6,12 @@ test("page loads without runtime errors and exports documentation", async ({
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  expect(
+    await page.evaluate(() => getComputedStyle(document.body).fontFamily),
+  ).toContain("OpenRunde");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Your AIshouldremember.",
+    "Your AI shouldremember.",
   );
   await expect(
     page.getByText("Interactive preview · sample data"),
@@ -127,7 +131,7 @@ for (const width of [375, 768, 1440]) {
       await page.getByRole("button", { name: "Open navigation" }).click();
       await expect(
         page
-          .getByRole("navigation")
+          .getByRole("navigation", { name: "Main navigation" })
           .getByRole("link", { name: "Features", exact: true }),
       ).toBeVisible();
       await page.getByRole("button", { name: "Close navigation" }).click();
@@ -138,3 +142,57 @@ for (const width of [375, 768, 1440]) {
     });
   });
 }
+
+test("menu-bar header follows demo state and switches appearance", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const header = page.locator(".site-header");
+  await expect(
+    header.getByRole("link", {
+      name: "Open sample preview: 3 approved memories and 2 pending review",
+    }),
+  ).toBeVisible();
+  await page.getByLabel("Sample project").selectOption("Beacon");
+  await expect(
+    header.getByRole("link", {
+      name: "Open sample preview: 1 approved memories and 0 pending review",
+    }),
+  ).toBeVisible();
+  await header
+    .getByRole("button", { name: "Switch header to dark appearance" })
+    .click();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-appearance",
+    "night",
+  );
+  await header
+    .getByRole("button", { name: "Switch header to light appearance" })
+    .click();
+  await expect(page.locator("html")).toHaveAttribute("data-appearance", "day");
+});
+
+test("closing CTA launches setup and grouped footer links navigate", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const cta = page.locator(".closing-cta");
+  await cta.getByRole("button", { name: "Get OpenContext for Mac" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByRole("dialog")).toContainText("Developer preview");
+  await page.keyboard.press("Escape");
+  const footer = page.getByRole("contentinfo");
+  await expect(
+    footer.getByRole("navigation", { name: "Footer navigation" }),
+  ).toBeVisible();
+  await expect(
+    footer.getByRole("link", { name: "MIT license" }),
+  ).toHaveAttribute("href", /LICENSE$/);
+  await footer
+    .getByRole("link", { name: "Documentation", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/docs\/$/);
+  await expect(
+    page.getByRole("heading", { name: "Build it on your Mac." }),
+  ).toBeVisible();
+});

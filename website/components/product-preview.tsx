@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Check,
   CheckCheck,
@@ -89,7 +89,11 @@ const fixtures: Memory[] = [
     date: "Today, 8:30 AM",
   },
 ];
-export function ProductPreview() {
+export function ProductPreview({
+  onSummaryChange,
+}: {
+  onSummaryChange?: (summary: { saved: number; pending: number }) => void;
+}) {
   const [memories, setMemories] = useState(fixtures);
   const [project, setProject] = useState("Aero");
   const [tab, setTab] = useState("overview");
@@ -107,6 +111,9 @@ export function ProductPreview() {
   const scoped = memories.filter((m) => m.project === project);
   const pending = scoped.filter((m) => m.status === "suggested");
   const approved = scoped.filter((m) => m.status === "approved");
+  useEffect(() => {
+    onSummaryChange?.({ saved: approved.length, pending: pending.length });
+  }, [approved.length, pending.length, onSummaryChange]);
   const visible = scoped.filter(
     (m) =>
       (filter === "all" || m.status === filter) &&
@@ -333,13 +340,6 @@ export function ProductPreview() {
                         <Check size={10} />
                         Sample call
                       </small>
-                    </div>
-                    <div className="agent-row agent-planned">
-                      <span className="agent-symbol">
-                        <Code2 size={16} />
-                      </span>
-                      <span>Cursor</span>
-                      <small>Planned</small>
                     </div>
                   </div>
                   <div className="panel-section recent-section">
