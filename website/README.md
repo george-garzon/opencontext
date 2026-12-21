@@ -22,6 +22,21 @@ This builds the static site and launches it at http://127.0.0.1:3000. From the r
 
 Development and production both use Webpack, including on Macs running Node through Rosetta. Install dependencies with the same Node architecture used to launch the site. If you switch between Intel/Rosetta and native Apple Silicon Node installations and see a missing `lightningcss` or Tailwind native module, stop the dev server and run `npm ci` with the Node installation you intend to use.
 
+## Deploy with Coolify
+
+Create a Git-based application for this repository and select the **Docker Compose** build pack. Set **Base Directory** to `/` and **Docker Compose Location** to `/docker-compose.coolify.yml`.
+
+Assign your public domain to the `website` service, targeting container port `80` (for example, `https://opencontext.example.com:80`), then deploy. Coolify handles HTTPS and proxy routing; the Compose file exposes port 80 internally without publishing a host port. See the [Coolify Docker Compose guide](https://coolify.io/docs/applications/builds/docker-compose).
+
+The multi-stage Docker build installs locked dependencies, exports the Next.js site, and serves only the generated files with Nginx. It includes an HTTP health check and the site's custom 404 page. No environment variables, database, or persistent volumes are required.
+
+To validate and build from the repository root:
+
+```sh
+docker compose -f docker-compose.coolify.yml config --quiet
+docker compose -f docker-compose.coolify.yml build
+```
+
 ## Build and preview
 
 ```sh
