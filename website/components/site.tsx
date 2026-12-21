@@ -33,6 +33,9 @@ import { ClosingCTA } from "./closing-cta";
 import { IntegrationCarousel } from "./integration-carousel";
 export { Footer };
 export const repository = "https://github.com/george-garzon/opencontext";
+// Always the newest non-prerelease build published by .github/workflows/release.yml.
+export const downloadUrl = `${repository}/releases/latest/download/OpenContext.dmg`;
+export const releasesUrl = `${repository}/releases`;
 const buildCommand =
   "git clone https://github.com/george-garzon/opencontext.git\ncd opencontext\n./scripts/package.sh --universal\nopen artifacts/OpenContext.app";
 const questions = [
@@ -50,7 +53,7 @@ const questions = [
   ],
   [
     "Is it free and open source?",
-    "Yes. The source is available under the MIT license. Core functionality requires no account, subscription, or API key. The current app is a development build you compile locally; a signed, notarized public download is not available yet.",
+    "Yes. The source is available under the MIT license. Core functionality requires no account, subscription, or API key. Download the signed, notarized app from GitHub Releases, or build it from source.",
   ],
   [
     "Is this website connected to my local app?",
@@ -181,12 +184,16 @@ function GetStartedDialog({
     >
       <span className="release-status">
         <span />
-        Developer preview · v0.1.0
+        Developer preview
       </span>
       <p className="dialog-description">
-        The native app is ready to build from source. A signed public download
-        is on the way; for now, build it locally with Xcode and Swift 6+.
+        Download the app, open the disk image, and drag OpenContext to
+        Applications. It runs in your menu bar.
       </p>
+      <a className="button button-dark button-large dialog-download" href={downloadUrl}>
+        <AppleMark />
+        Download for Mac
+      </a>
       <div className="install-requirements">
         <span>
           <AppleMark />
@@ -197,15 +204,15 @@ function GetStartedDialog({
           Apple Silicon & Intel
         </span>
         <span>
-          <Code2 size={14} />
-          Xcode required
+          <ShieldCheck size={14} />
+          Signed & notarized
         </span>
       </div>
       <div className="terminal-block">
         <div>
           <span>
             <Terminal size={13} />
-            Build from source
+            Or build from source (Xcode, Swift 6+)
           </span>
           <button onClick={copy} aria-label="Copy build commands">
             {copied ? <Check size={14} /> : <Copy size={14} />}{" "}
@@ -225,20 +232,21 @@ function GetStartedDialog({
       </p>
       <p className="quiet-note">
         <ShieldCheck size={15} />
-        Local development build. Ad hoc signed, not notarized.
+        Release builds are Developer ID signed and notarized by Apple. Builds
+        you make from source are ad hoc signed and not notarized.
       </p>
       <div className="dialog-buttons">
         <a className="button button-ghost" href="/docs/">
           Read the setup guide <ArrowRight size={15} />
         </a>
         <a
-          className="button button-dark"
-          href={repository}
+          className="button button-ghost"
+          href={releasesUrl}
           target="_blank"
           rel="noreferrer"
         >
           <Github size={16} />
-          View source
+          Release notes
         </a>
       </div>
     </Dialog>

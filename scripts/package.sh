@@ -1,6 +1,16 @@
 #!/bin/zsh
 set -euo pipefail
 cd "${0:A:h:h}"
+# Release builds set these; local builds keep ad hoc signing.
+version="${OPENCONTEXT_VERSION:-0.1.0}"
+build_number="${OPENCONTEXT_BUILD:-1}"
+sign_identity="${OPENCONTEXT_SIGN_IDENTITY:--}"
+if [[ "$sign_identity" == - ]]; then
+    sign_flags=(--force --sign -)
+else
+    # Developer ID: hardened runtime and secure timestamp are required for notarization.
+    sign_flags=(--force --sign "$sign_identity" --options runtime --timestamp)
+fi
 if [[ "${1:-}" == --universal ]]; then
     shift
     for architecture in arm64 x86_64; do
@@ -22,7 +32,7 @@ python3 -c 'import pathlib, shutil, sys; p=pathlib.Path(sys.argv[1]); shutil.rmt
 mkdir -p "$app_path/Contents/MacOS" "$app_path/Contents/Resources"
 for executable in OpenContextApp opencontext opencontext-service; do
     cp "$bin_path/$executable" "$app_path/Contents/MacOS/$executable"
-    codesign --force --sign - "$app_path/Contents/MacOS/$executable"
+    codesign "${sign_flags[@]}" "$app_path/Contents/MacOS/$executable"
 done
 mkdir -p artifacts/OpenContext.iconset
 CLANG_MODULE_CACHE_PATH="$PWD/.build/module-cache" swift scripts/make-icon.swift artifacts/OpenContext.iconset/icon_512x512@2x.png
@@ -35,7 +45,7 @@ for size in 16 32 128 256 512; do
     fi
 done
 python3 scripts/make-icns.py artifacts/OpenContext.iconset "$app_path/Contents/Resources/AppIcon.icns"
-cat > "$app_path/Contents/Info.plist" <<'PLIST'
+cat > "$app_path/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
@@ -45,12 +55,16 @@ cat > "$app_path/Contents/Info.plist" <<'PLIST'
 <key>CFBundleIdentifier</key><string>org.opencontext.app</string>
 <key>CFBundleExecutable</key><string>OpenContextApp</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.1.0</string>
-<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>$version</string>
+<key>CFBundleVersion</key><string>$build_number</string>
 <key>LSMinimumSystemVersion</key><string>15.0</string>
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 PLIST
-codesign --force --sign - "$app_path"
-print "Built $app_path (ad hoc signed development build; not notarized)"
+codesign "${sign_flags[@]}" "$app_path"
+if [[ "$sign_identity" == - ]]; then
+    print "Built $app_path $version ($build_number) (ad hoc signed development build; not notarized)"
+else
+    print "Built $app_path $version ($build_number) signed by $sign_identity (not yet notarized)"
+fi

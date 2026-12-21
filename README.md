@@ -25,6 +25,18 @@ Credentials are generated in macOS Keychain; configuration contains a Keychain a
 
 The supported tools are `list_projects`, `propose_memory`, `search_memories`, and `get_project_context`. Ask client A to submit a decision, approve it in the panel, then ask client B to retrieve project context. Clients must invoke tools explicitly. MCP does not guarantee automatic memory retrieval.
 
+## Release
+
+Pushing a `v*` tag runs [.github/workflows/release.yml](.github/workflows/release.yml). It tests, builds a universal app, signs it with Developer ID and hardened runtime, notarizes and staples `OpenContext.dmg`, and publishes it to GitHub Releases. A tag with a suffix, such as `v0.2.0-beta.1`, is published as a pre-release. The website links to `releases/latest/download/OpenContext.dmg`.
+
+Repository secrets: `APPLE_CERTIFICATE` (base64 Developer ID Application `.p12`), `APPLE_CERTIFICATE_PASSWORD`, `APPLE_ID`, `APPLE_TEAM_ID`, `APPLE_APP_PASSWORD` (an app-specific password).
+
+```sh
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+To release locally, run `NOTARY_PROFILE=opencontext ./scripts/release.sh 0.2.0` after `xcrun notarytool store-credentials opencontext`. Add `SKIP_NOTARIZE=1` to check signing only.
+
 ## Develop and test
 
 ```sh
@@ -54,7 +66,7 @@ For a clearly labeled UI fixture image without creating production data:
 
 Implemented: menu-bar shell; separate settings window; global shortcut; explicit folder authorization; persistent project isolation; manual create/edit/delete; approval/rejection/superseded status; provenance and edit history; FTS5 retrieval; bounded context; best-effort secret detection; deduplication; pause/resume; Keychain grants and revocation; JSON export; project archive/delete; manual Claude Code/Codex configuration previews; stdio MCP negotiation and schemas.
 
-Remaining before a public release: real-client compatibility matrix, supported macOS 15/Intel runtime checks, automatic conflict detection and linked supersession, pagination/source filters, restore/unarchive UI, retention policies, launch at login, configurable menu-bar readings, notifications, signed updates and distribution, accessibility audit, and performance profiling. There is no vector search, transcript ingestion, automatic approval, cloud processing, or synchronization.
+Remaining before a public release: real-client compatibility matrix, supported macOS 15/Intel runtime checks, automatic conflict detection and linked supersession, pagination/source filters, restore/unarchive UI, retention policies, launch at login, configurable menu-bar readings, notifications, signed automatic updates, Homebrew cask, accessibility audit, and performance profiling. There is no vector search, transcript ingestion, automatic approval, cloud processing, or synchronization.
 
 See [architecture](docs/architecture.md), [integrations](docs/integrations.md), [privacy](docs/privacy.md), [threat model](docs/threat-model.md), and [validation](docs/validation.md).
 

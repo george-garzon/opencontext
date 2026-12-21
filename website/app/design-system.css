@@ -169,8 +169,8 @@ h2,
   gap: 8px;
 }
 .wordmark svg {
-  width: 23px;
-  height: 24px;
+  width: 38px;
+  height: auto;
   color: var(--oc-brand-4);
 }
 .wordmark-dot {
@@ -1282,8 +1282,8 @@ h2,
   gap: 8px;
 }
 .site-footer .wordmark svg {
-  width: 24px;
-  height: 24px;
+  width: 38px;
+  height: auto;
   color: var(--oc-brand-4);
 }
 .site-footer .footer-brand > p {

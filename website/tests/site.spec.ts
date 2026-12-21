@@ -42,6 +42,12 @@ test("Mac setup dialog supports keyboard dismissal and honest build commands", a
     "./scripts/package.sh --universal",
   );
   await expect(dialog).toContainText("not notarized");
+  await expect(
+    dialog.getByRole("link", { name: "Download for Mac" }),
+  ).toHaveAttribute(
+    "href",
+    "https://github.com/george-garzon/opencontext/releases/latest/download/OpenContext.dmg",
+  );
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
   await expect(cta).toBeFocused();

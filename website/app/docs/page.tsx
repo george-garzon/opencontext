@@ -59,9 +59,10 @@ open artifacts/OpenContext.app`}</code>
             <div className="docs-callout">
               <Info size={17} />
               <span>
-                This is a developer preview with ad hoc local signing. There is
-                no signed or notarized public download, Homebrew cask, or
-                automatic updater yet. Keep the app at a stable path before
+                Builds from source are ad hoc signed. For a signed, notarized
+                build, download OpenContext.dmg from GitHub Releases. There is
+                no Homebrew cask or automatic updater yet, so check Releases
+                for new versions. Keep the app in Applications before
                 configuring clients.
               </span>
             </div>

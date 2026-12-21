@@ -175,8 +175,8 @@ section[id] {
 }
 .wordmark svg {
   color: #365c46;
-  width: 23px;
-  height: 23px;
+  width: 38px;
+  height: auto;
 }
 .wordmark-dot {
   color: #56643d;
@@ -2051,8 +2051,8 @@ h2 {
   gap: 8px;
 }
 .site-footer .wordmark svg {
-  width: 19px;
-  height: 19px;
+  width: 32px;
+  height: auto;
 }
 .site-footer p {
   font-size: 8px;
@@ -3019,8 +3019,8 @@ h2 {
     gap: 8px;
   }
   .wordmark svg {
-    width: 21px;
-    height: 21px;
+    width: 34px;
+    height: auto;
   }
   .nav-actions {
     gap: 10px;
@@ -3914,4 +3914,11 @@ h2 {
   .integration-motion-toggle {
     display: none;
   }
+}
+
+.dialog-download {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin-top: 18px;
 }
