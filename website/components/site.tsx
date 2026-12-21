@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -60,6 +60,28 @@ const questions = [
     "No. The interactive preview uses fictional sample memories held only in this page. It cannot access the native app, your files, Keychain, or local memory database. Refreshing the page resets the demo.",
   ],
 ];
+const reasons = [
+  {
+    icon: Github,
+    title: "MIT licensed",
+    text: "Every line is on GitHub. Read it, fork it, or send a fix.",
+  },
+  {
+    icon: LockKeyhole,
+    title: "Local first",
+    text: "Memories live in SQLite on your Mac. No telemetry, no remote processing.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Scoped access",
+    text: "Each client gets a Keychain grant for one project. Revoke it anytime.",
+  },
+  {
+    icon: CheckCheck,
+    title: "You approve",
+    text: "Agent suggestions wait for your review before they become shared memory.",
+  },
+];
 export function Header({
   onGetStarted,
   compact = false,
@@ -71,25 +93,23 @@ export function Header({
 }) {
   const [mobile, setMobile] = useState(false);
   const [daylight, setDaylight] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 12);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   function toggleAppearance() {
     const next = !daylight;
     setDaylight(next);
     document.documentElement.dataset.appearance = next ? "day" : "night";
   }
   return (
-    <header className="site-header">
+    <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
       <div className="container nav-inner">
         <a href="/" aria-label="OpenContext home">
           <Wordmark />
-        </a>
-        <a
-          className="header-repository"
-          href={repository}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Github size={16} />
-          <span>GitHub</span>
         </a>
         <nav
           className={mobile ? "main-nav is-open" : "main-nav"}
@@ -136,12 +156,18 @@ export function Header({
             <Clock3 size={13} />
             <span>{previewSummary.pending} to review</span>
           </a>
-          <span className="header-clock" aria-label="Sample menu bar time">
-            10:52 AM
-          </span>
+          <a
+            className="header-repository"
+            href={repository}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Github size={15} />
+            <span>GitHub</span>
+          </a>
           {onGetStarted && (
             <button className="header-get-started" onClick={onGetStarted}>
-              Get for Mac <ArrowDown size={12} />
+              Get for Mac
             </button>
           )}
           <button
@@ -269,10 +295,11 @@ export function HomePage() {
         <div className="hero-bleed">
           <section className="hero container" aria-labelledby="hero-title">
             <div className="hero-copy">
-              <div className="eyebrow">
-                <span />
-                ONE MEMORY. EVERY AI.
-              </div>
+              <a className="hero-announcement" href="#how-it-works">
+                <span>New</span>
+                One project memory for Claude Code and Codex
+                <ArrowRight size={14} />
+              </a>
               <h1 id="hero-title">
                 Your AI should
                 <br />
@@ -669,32 +696,39 @@ export function HomePage() {
             </small>
           </div>
         </section>
-        <section className="open-source-section container">
-          <div className="open-source-icon">
-            <Code2 size={30} />
-            <span>MIT</span>
+        <section className="why-section" aria-labelledby="why-title">
+          <div className="container why-inner">
+            <div className="why-copy">
+              <div className="eyebrow">WHY OPENCONTEXT</div>
+              <h2 id="why-title">
+                Open source, so your memory <em>stays yours.</em>
+              </h2>
+              <p>
+                Built with Swift and SwiftUI, and small enough to read. No
+                account, no subscription, and nothing to self-host: it runs on
+                the Mac you already have.
+              </p>
+              <a
+                href={repository}
+                className="text-link"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Explore the source <ArrowUpRight size={14} />
+              </a>
+            </div>
+            <ul className="why-grid">
+              {reasons.map(({ icon: Icon, title, text }) => (
+                <li key={title}>
+                  <span className="why-icon">
+                    <Icon size={17} />
+                  </span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div>
-            <div className="eyebrow">OPEN BY DESIGN</div>
-            <h2>
-              Small app. <em>Open book.</em>
-            </h2>
-            <p>
-              Built with Swift, SwiftUI, and a belief that your tools should
-              belong to you.
-              <br />
-              Read the code. Make it better. Make it yours.
-            </p>
-          </div>
-          <a
-            href={repository}
-            className="button button-outline"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Github size={17} />
-            Explore the source <ArrowUpRight size={14} />
-          </a>
         </section>
         <section className="faq-section container section-space">
           <div>

@@ -2711,3 +2711,478 @@ h2,
     gap: 24px;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Landing refresh: floating header, centred hero, why band, code CTA.
+   Uses the existing OpenContext tokens only.
+   --------------------------------------------------------------------------- */
+
+/* Header: container-aligned bar that becomes a floating frosted pill on scroll. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: transparent;
+  border-bottom: 0;
+  backdrop-filter: none;
+  padding-top: 0;
+  transition: padding-top 300ms var(--ui-ease);
+}
+.site-header .nav-inner {
+  width: min(1032px, calc(100% - 32px));
+  max-width: 1032px;
+  margin-inline: auto;
+  height: 64px;
+  padding-inline: 16px;
+  gap: 16px;
+  border: 0;
+  border-radius: 999px;
+  /* Transparent at the top so the hero background runs behind the header. */
+  background: transparent;
+  box-shadow: 0 0 0 1px transparent;
+  transition:
+    background 300ms ease,
+    box-shadow 300ms ease,
+    height 300ms ease;
+}
+.site-header.is-scrolled {
+  padding-top: 12px;
+}
+/* Slide the hero up under the sticky header (64px bar) so they share one background. */
+.hero-bleed {
+  margin-top: -64px;
+  padding-top: 64px;
+}
+.site-header.is-scrolled .nav-inner {
+  height: 56px;
+  background: color-mix(in oklch, var(--masthead-ground) 80%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--masthead-ink) 7%, transparent),
+    0 1px 2px oklch(0% 0 0 / 0.04),
+    0 12px 32px -12px oklch(0% 0 0 / 0.14);
+}
+.site-header .main-nav {
+  margin: 0 auto 0 20px;
+  gap: 2px;
+}
+.site-header .main-nav a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition:
+    color var(--ui-ease),
+    background var(--ui-ease);
+}
+.site-header .main-nav a:hover {
+  background: color-mix(in oklch, var(--masthead-ink) 5%, transparent);
+}
+.site-header .nav-actions {
+  gap: 8px;
+}
+.site-header .header-repository {
+  margin: 0;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: color-mix(in oklch, var(--masthead-ink) 5%, transparent);
+  color: var(--masthead-ink);
+  font-weight: 500;
+}
+.site-header .header-repository:hover {
+  background: color-mix(in oklch, var(--masthead-ink) 9%, transparent);
+  color: var(--masthead-ink);
+}
+.site-header .header-get-started {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in oklch, var(--masthead-ink) 12%, transparent);
+  background: var(--masthead-ground);
+  color: var(--masthead-ink);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 1px 1px oklch(0% 0 0 / 0.04);
+}
+.site-header .header-get-started:hover {
+  background: color-mix(in oklch, var(--masthead-ink) 4%, var(--masthead-ground));
+}
+.header-clock {
+  display: none;
+}
+@media (max-width: 1180px) {
+  .site-header .header-memory-reading {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  .site-header .header-repository span {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .site-header .nav-inner,
+  .site-header.is-scrolled .nav-inner {
+    width: 100%;
+    border-radius: 0;
+    height: 64px;
+  }
+  .site-header.is-scrolled {
+    padding-top: 0;
+  }
+  .site-header .header-repository {
+    display: none;
+  }
+}
+
+/* Hero: centred copy with an announcement pill; artwork sits below. */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 0;
+  gap: 8px;
+  padding-top: 88px;
+  padding-bottom: 24px;
+}
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 720px;
+}
+.hero-announcement {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklch, var(--masthead-ink) 10%, transparent);
+  background: var(--masthead-ground);
+  color: var(--masthead-soft);
+  font-size: 14px;
+  line-height: 20px;
+  box-shadow: 0 1px 2px oklch(0% 0 0 / 0.04);
+  transition:
+    border-color var(--ui-ease),
+    color var(--ui-ease);
+}
+.hero-announcement:hover {
+  color: var(--masthead-ink);
+  border-color: color-mix(in oklch, var(--masthead-ink) 18%, transparent);
+}
+.hero-announcement > span {
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--masthead-ink);
+  color: var(--masthead-ground);
+  font-size: 12px;
+  font-weight: 600;
+}
+.hero h1,
+.hero h1 em {
+  font-size: 64px;
+  line-height: 1.02;
+  letter-spacing: -2px;
+  font-weight: 600;
+}
+.hero h1 {
+  margin-top: 28px;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--oc-brand-4);
+}
+.hero-description {
+  max-width: 560px;
+  margin-top: 24px;
+  margin-inline: auto;
+  font-size: 20px;
+  line-height: 30px;
+}
+.hero-buttons {
+  justify-content: center;
+  margin-top: 32px;
+}
+.hero .button-large {
+  min-height: 46px;
+  padding-inline: 20px;
+  font-size: 15px;
+}
+.hero .button-source {
+  min-height: 46px;
+  padding-inline: 18px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in oklch, var(--masthead-ink) 12%, transparent);
+  background: var(--masthead-ground);
+  font-weight: 500;
+}
+.hero .button-source:hover {
+  background: color-mix(in oklch, var(--masthead-ink) 4%, var(--masthead-ground));
+}
+.hero .hero-meta,
+.demo-hint {
+  justify-content: center;
+}
+.hero-artwork {
+  width: min(640px, 100%);
+  aspect-ratio: 1.6;
+  margin-top: 8px;
+}
+/* The archive sits right of centre in its PNG (about 68% across); shift it to the middle. */
+.hero-artwork > img {
+  width: 125%;
+  left: 50%;
+  right: auto;
+  transform: translate(-67.7%, -50%);
+}
+@media (max-width: 850px) {
+  .hero {
+    padding-top: 64px;
+  }
+  .hero h1,
+  .hero h1 em {
+    font-size: 48px;
+    letter-spacing: -1.4px;
+  }
+  .hero-artwork {
+    width: 100%;
+  }
+}
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 48px;
+    align-items: stretch;
+  }
+  .hero-copy,
+  .hero h1,
+  .hero-description {
+    text-align: center;
+  }
+  .hero h1,
+  .hero h1 em {
+    font-size: 40px;
+    letter-spacing: -1.1px;
+  }
+  .hero-description {
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .hero-announcement {
+    font-size: 13px;
+    align-self: center;
+  }
+  .hero-artwork {
+    max-width: none;
+    aspect-ratio: 1.5;
+    align-self: center;
+  }
+}
+
+/* Why band: heading on the left, a 2x2 grid of icon tiles on the right. */
+.why-section {
+  background: var(--oc-bg-2);
+  padding-block: 104px;
+}
+.why-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 72px;
+  align-items: start;
+}
+.why-copy h2 {
+  margin-top: 16px;
+  font-size: 36px;
+  line-height: 40px;
+  letter-spacing: -0.9px;
+  font-weight: 600;
+  color: var(--oc-fg-4);
+}
+.why-copy h2 em {
+  font-style: normal;
+  color: var(--oc-fg-2);
+}
+.why-copy p {
+  margin-top: 20px;
+  max-width: 400px;
+  font-size: 17px;
+  line-height: 27px;
+  color: var(--oc-fg-3);
+}
+.why-copy .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 24px;
+  color: var(--oc-fg-4);
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.why-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--oc-bg-1);
+  color: var(--oc-fg-4);
+  box-shadow:
+    0 0 0 1px var(--oc-bg-4),
+    0 1px 2px oklch(0% 0 0 / 0.05);
+}
+.why-grid h3 {
+  margin-top: 18px;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+  color: var(--oc-fg-4);
+}
+.why-grid p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--oc-fg-2);
+}
+@media (max-width: 850px) {
+  .why-section {
+    padding-block: 72px;
+  }
+  .why-inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+@media (max-width: 480px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .why-copy h2 {
+    font-size: 30px;
+    line-height: 34px;
+  }
+}
+
+/* Closing CTA: copy and buttons beside a dark, tabbed setup snippet. */
+.closing-cta {
+  padding: 112px 0;
+  background: linear-gradient(to bottom, var(--oc-bg-1), var(--oc-bg-subtle));
+}
+.closing-cta-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 56px;
+  align-items: center;
+}
+.closing-cta-copy {
+  max-width: none;
+  margin: 0;
+  text-align: left;
+}
+.closing-cta-copy h2 {
+  font-size: 40px;
+  line-height: 44px;
+  letter-spacing: -1px;
+  font-weight: 600;
+}
+.closing-cta-copy h2 span {
+  display: block;
+}
+.closing-cta-copy > p {
+  margin-top: 20px;
+  max-width: 440px;
+  font-size: 17px;
+  line-height: 27px;
+  color: var(--oc-fg-3);
+}
+.closing-cta-buttons {
+  justify-content: flex-start;
+  margin-top: 32px;
+}
+.closing-cta-buttons .button {
+  min-height: 44px;
+  padding-inline: 18px;
+}
+.code-panel {
+  min-width: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--oc-fg-4);
+  color: var(--oc-bg-3);
+  box-shadow:
+    0 0 0 1px oklch(0% 0 0 / 0.06),
+    0 24px 48px -16px oklch(0% 0 0 / 0.28);
+}
+.code-panel-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 12px;
+  border-bottom: 1px solid oklch(100% 0 0 / 0.08);
+}
+.code-panel-tabs button {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--oc-fg-1);
+  transition:
+    color var(--ui-ease),
+    background var(--ui-ease);
+}
+.code-panel-tabs button:hover,
+.code-panel-tabs button[aria-selected="true"] {
+  color: var(--oc-bg-1);
+}
+.code-panel-tabs button[aria-selected="true"] {
+  background: oklch(100% 0 0 / 0.08);
+}
+.code-panel-file {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--oc-fg-1);
+  white-space: nowrap;
+}
+.code-panel pre {
+  margin: 0;
+  padding: 22px 20px 26px;
+  min-height: 210px;
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  line-height: 21px;
+  letter-spacing: 0;
+  white-space: pre;
+}
+@media (max-width: 850px) {
+  .closing-cta {
+    padding: 80px 0;
+  }
+  .closing-cta-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+@media (max-width: 640px) {
+  .closing-cta-copy h2 {
+    font-size: 30px;
+    line-height: 34px;
+  }
+  .closing-cta-buttons {
+    flex-wrap: wrap;
+  }
+  .code-panel-file {
+    display: none;
+  }
+}
