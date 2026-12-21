@@ -41,11 +41,49 @@
   --masthead-soft: var(--oc-fg-2);
   --masthead-line: var(--oc-bg-3);
 }
+:root {
+  color-scheme: light;
+}
+/* Night: invert the neutral scale so every section follows, not just the masthead. */
 :root[data-appearance="night"] {
-  --masthead-ground: oklch(21% 0.008 274.53);
-  --masthead-ink: oklch(98.5% 0 0);
-  --masthead-soft: oklch(76.4% 0.004 271.36);
-  --masthead-line: oklch(100% 0 0 / 0.12);
+  color-scheme: dark;
+  --oc-bg-1: oklch(17.5% 0.006 274);
+  --oc-bg-subtle: oklch(19.5% 0.006 274);
+  --oc-bg-2: oklch(22% 0.007 274);
+  --oc-bg-3: oklch(27% 0.008 274);
+  --oc-bg-4: oklch(33% 0.008 274);
+  --oc-fg-1: oklch(46% 0.008 274);
+  --oc-fg-2: oklch(71% 0.006 274);
+  --oc-fg-3: oklch(83% 0.004 274);
+  --oc-fg-4: oklch(97% 0.002 274);
+  --oc-brand-1: oklch(25% 0.045 273);
+  --oc-brand-2: oklch(33% 0.085 273);
+  --oc-brand-3: oklch(52% 0.15 276);
+  --oc-brand-4: oklch(71% 0.15 274);
+  --oc-green-1: oklch(25% 0.04 152);
+  --oc-green-3: oklch(55% 0.12 150);
+  --oc-blue-1: oklch(25% 0.035 218);
+  --oc-blue-3: oklch(55% 0.1 222);
+  --oc-purple-1: oklch(25% 0.04 306);
+  --oc-purple-3: oklch(55% 0.1 302);
+  --oc-amber-1: oklch(26% 0.04 86);
+  --oc-amber-3: oklch(62% 0.12 81);
+  --masthead-line: oklch(100% 0 0 / 0.1);
+}
+/* Bands that are dark by design keep the light-mode token set, on a lifted dark ground. */
+:root[data-appearance="night"] .agent-setup,
+:root[data-appearance="night"] .code-panel {
+  --oc-bg-1: oklch(100% 0 0);
+  --oc-bg-2: oklch(97.3% 0.001 286.38);
+  --oc-bg-3: oklch(95.5% 0.002 247.84);
+  --oc-bg-4: oklch(92.8% 0.003 264.54);
+  --oc-fg-1: oklch(76.4% 0.004 271.36);
+  --oc-fg-2: oklch(54.3% 0.009 278.5);
+  --oc-fg-3: oklch(44.3% 0.008 277);
+  --oc-fg-4: oklch(23% 0.008 274.53);
+}
+:root[data-appearance="night"] .agent-setup {
+  border-block: 1px solid oklch(100% 0 0 / 0.08);
 }
 body {
   font-family: var(--ui-sans);
@@ -1531,10 +1569,6 @@ h2,
 [data-appearance="night"] .preview-caption button {
   color: var(--masthead-soft);
 }
-[data-appearance="night"] .hero .button-dark {
-  background: var(--oc-bg-1);
-  color: var(--oc-fg-4);
-}
 @media (min-width: 1500px) {
   .container {
     width: 1024px;
@@ -2807,7 +2841,11 @@ h2,
   box-shadow: 0 1px 1px oklch(0% 0 0 / 0.04);
 }
 .site-header .header-get-started:hover {
-  background: color-mix(in oklch, var(--masthead-ink) 4%, var(--masthead-ground));
+  background: color-mix(
+    in oklch,
+    var(--masthead-ink) 4%,
+    var(--masthead-ground)
+  );
 }
 .header-clock {
   display: none;
@@ -2921,7 +2959,11 @@ h2,
   font-weight: 500;
 }
 .hero .button-source:hover {
-  background: color-mix(in oklch, var(--masthead-ink) 4%, var(--masthead-ground));
+  background: color-mix(
+    in oklch,
+    var(--masthead-ink) 4%,
+    var(--masthead-ground)
+  );
 }
 .hero .hero-meta,
 .demo-hint {
@@ -3184,5 +3226,183 @@ h2,
   }
   .code-panel-file {
     display: none;
+  }
+}
+
+/* Real app screenshots: dark panel behind, light panel in front. */
+.app-shots {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  max-width: 460px;
+  justify-self: end;
+  aspect-ratio: 460 / 680;
+}
+.app-shot {
+  position: absolute;
+  width: 78%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px oklch(0% 0 0 / 0.06),
+    0 24px 48px -16px oklch(0% 0 0 / 0.28);
+}
+.app-shot-dark {
+  top: 0;
+  right: 0;
+}
+.app-shot-light {
+  bottom: 28px;
+  left: 0;
+}
+.app-shots figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--oc-fg-2);
+}
+@media (max-width: 640px) {
+  .app-shots {
+    justify-self: center;
+    max-width: 380px;
+  }
+}
+
+/* Night: the dark panel steps forward, the light one tucks behind. */
+[data-appearance="night"] .app-shot-dark {
+  top: auto;
+  right: auto;
+  bottom: 28px;
+  left: 0;
+  z-index: 1;
+}
+[data-appearance="night"] .app-shot-light {
+  bottom: auto;
+  left: auto;
+  top: 0;
+  right: 0;
+}
+/* Single-color tool logos ship black; flip them for the dark ground. */
+[data-appearance="night"] .mono-logo {
+  filter: invert(1);
+}
+
+/* Agent setup band: a dark strip with a copyable prompt for coding agents. */
+.agent-setup {
+  background: var(--oc-fg-4);
+  color: var(--oc-bg-1);
+  padding-block: 96px;
+}
+.agent-setup-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.agent-setup h2 {
+  max-width: 512px;
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.75px;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.agent-setup-inner > p {
+  max-width: 512px;
+  color: oklch(100% 0 0 / 0.7);
+  text-wrap: pretty;
+}
+.agent-prompt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  margin-top: 8px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 12px;
+  background: oklch(100% 0 0 / 0.1);
+  box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.1);
+  font-size: 14px;
+  line-height: 20px;
+}
+.agent-prompt > svg {
+  flex-shrink: 0;
+  color: var(--oc-brand-3);
+}
+.agent-prompt-text {
+  min-width: 0;
+  color: oklch(100% 0 0 / 0.9);
+  overflow-wrap: anywhere;
+}
+.agent-prompt-caret {
+  flex-shrink: 0;
+  width: 1px;
+  height: 16px;
+  margin-left: -6px;
+  background: oklch(100% 0 0 / 0.7);
+  animation: agent-caret 1s steps(2, start) infinite;
+}
+.agent-prompt button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 4px;
+  border-radius: 8px;
+  color: oklch(100% 0 0 / 0.7);
+  transition:
+    color var(--ui-ease),
+    background var(--ui-ease);
+}
+.agent-prompt button:hover {
+  color: var(--oc-bg-1);
+  background: oklch(100% 0 0 / 0.1);
+}
+.agent-prompt button:focus-visible {
+  outline: 2px solid var(--oc-brand-3);
+  outline-offset: 1px;
+}
+.agent-setup-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.agent-setup-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: oklch(100% 0 0 / 0.7);
+  transition: color var(--ui-ease);
+}
+.agent-setup-links a:hover,
+.agent-setup-links a:focus-visible {
+  color: var(--oc-bg-1);
+}
+@keyframes agent-caret {
+  to {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-prompt-caret {
+    animation: none;
+  }
+}
+@media (min-width: 1024px) {
+  .agent-setup h2 {
+    font-size: 36px;
+    line-height: 40px;
+    letter-spacing: -0.9px;
+  }
+}
+@media (max-width: 640px) {
+  .agent-setup {
+    padding-block: 72px;
   }
 }

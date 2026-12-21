@@ -1,0 +1,22 @@
+# OpenContext
+
+> A free, open-source macOS 15+ menu-bar app that keeps project-scoped memory on your Mac and shares it with AI coding clients (Claude Code, Codex) over a local stdio MCP server. No account, no telemetry, no cloud processing. Agents propose memories; the user approves them.
+
+Key facts:
+
+- Storage: SQLite with FTS5 full-text search, local to the Mac. Not encrypted at the app level.
+- Access: one Keychain grant per client and project. The user authorizes a folder in the app and can revoke the grant at any time.
+- MCP tools: `list_projects`, `get_project_context`, `search_memories`, `propose_memory`. Clients must call them explicitly.
+- CLI: `/Applications/OpenContext.app/Contents/MacOS/opencontext` (`status`, `projects list`, `search`, `memory propose`). Output is JSON.
+- Supported clients: Claude Code and Codex configuration previews. Cursor is planned.
+- License: MIT.
+
+## Setup
+
+- [Agent skill](/skill.md): step-by-step setup an agent can follow, including the steps the user must do
+- [Docs](/docs/): install, build from source, connect clients, privacy
+
+## Source
+
+- [GitHub repository](https://github.com/george-garzon/opencontext)
+- [Latest release (DMG)](https://github.com/george-garzon/opencontext/releases/latest/download/OpenContext.dmg)

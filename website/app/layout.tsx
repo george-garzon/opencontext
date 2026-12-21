@@ -41,15 +41,28 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#111216" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
+// Runs before paint: a saved choice wins, otherwise follow the system setting.
+const appearanceScript = `try{var a=localStorage.getItem("oc-appearance");if(a!=="day"&&a!=="night")a=matchMedia("(prefers-color-scheme: dark)").matches?"night":"day";document.documentElement.dataset.appearance=a}catch(e){}`;
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={OpenRunde.variable} data-appearance="day">
+    <html
+      lang="en"
+      className={OpenRunde.variable}
+      data-appearance="day"
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: appearanceScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

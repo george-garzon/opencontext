@@ -76,7 +76,11 @@ export function ClosingCTA({ onGetStarted }: { onGetStarted: () => void }) {
           </div>
         </div>
         <div className="code-panel">
-          <div className="code-panel-tabs" role="tablist" aria-label="Client setup">
+          <div
+            className="code-panel-tabs"
+            role="tablist"
+            aria-label="Client setup"
+          >
             {snippets.map((item, index) => (
               <button
                 key={item.label}

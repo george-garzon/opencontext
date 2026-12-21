@@ -14,7 +14,10 @@ test("page loads without runtime errors and exports documentation", async ({
     "Your AI shouldremember.",
   );
   await expect(
-    page.getByText("Interactive preview · sample data"),
+    page.getByRole("img", { name: /OpenContext menu bar panel/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("img", { name: "The OpenContext panel in dark mode" }),
   ).toBeVisible();
   await page
     .getByRole("navigation", { name: "Main navigation" })
@@ -53,77 +56,6 @@ test("Mac setup dialog supports keyboard dismissal and honest build commands", a
   await expect(cta).toBeFocused();
 });
 
-test("sample memories search, project isolation, approval, and removal work", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await page.getByRole("tab", { name: "All memories", exact: true }).click();
-  const search = page.getByRole("textbox", {
-    name: "Search sample memories",
-    exact: true,
-  });
-  await search.fill("PostgreSQL");
-  await expect(page.locator(".all-memory-list .memory-row")).toHaveCount(1);
-  await page.getByLabel("Sample project").selectOption("Beacon");
-  await expect(page.locator(".all-memory-list")).toContainText(
-    "Use UTC timestamps",
-  );
-  await expect(page.locator(".all-memory-list")).not.toContainText(
-    "PostgreSQL",
-  );
-  await page.getByLabel("Sample project").selectOption("Aero");
-  await page
-    .getByRole("button", { name: "To review (2)", exact: true })
-    .click();
-  await page.locator(".all-memory-list .memory-row").first().click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toContainText("Proposed by Codex");
-  await dialog.getByRole("button", { name: "Approve memory" }).click();
-  await expect(
-    page.getByRole("button", { name: "To review (1)", exact: true }),
-  ).toBeVisible();
-  await page.locator(".all-memory-list .memory-row").first().click();
-  await dialog.getByRole("button", { name: "Remove sample" }).click();
-  await expect(page.getByText("No matching memories")).toBeVisible();
-  await search.fill("nonexistent");
-  await expect(page.getByText("No matching memories")).toBeVisible();
-  await page.getByRole("button", { name: "Clear filters" }).click();
-  await expect(page.locator(".all-memory-list .memory-row")).toHaveCount(4);
-  await page.reload();
-  await page.getByRole("tab", { name: "All memories", exact: true }).click();
-  await expect(page.locator(".all-memory-list .memory-row")).toHaveCount(5);
-});
-
-test("privacy, pause, settings, and native preview work", async ({ page }) => {
-  await page.goto("/");
-  await page
-    .getByRole("button", { name: "Hide sample memory previews" })
-    .click();
-  await expect(
-    page.locator(".recent-section .memory-row").first(),
-  ).toContainText("Memory preview hidden");
-  await expect(page.getByLabel("Sample project")).toHaveValue("Aero");
-  await page
-    .getByRole("button", { name: "Pause capture", exact: true })
-    .click();
-  await expect(page.getByText("Capture paused", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Preview settings" }).click();
-  await expect(page.getByRole("dialog")).toContainText(
-    "never connects to your local memory service",
-  );
-  await page
-    .getByRole("button", {
-      name: "Privacy mode Mask names and previews in the demo",
-    })
-    .click();
-  await page.keyboard.press("Escape");
-  await expect(
-    page.locator(".recent-section .memory-row").first(),
-  ).toContainText("semantic tokens");
-  await page.getByRole("button", { name: "See the native app" }).click();
-  await expect(page.getByRole("dialog").getByRole("img")).toBeVisible();
-});
-
 for (const width of [375, 768, 1440]) {
   test(`responsive layout at ${width}px and screenshot`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
@@ -149,31 +81,18 @@ for (const width of [375, 768, 1440]) {
   });
 }
 
-test("menu-bar header follows demo state and switches appearance", async ({
-  page,
-}) => {
+test("header switches appearance", async ({ page }) => {
   await page.goto("/");
   const header = page.locator(".site-header");
-  await expect(
-    header.getByRole("link", {
-      name: "Open sample preview: 3 approved memories and 2 pending review",
-    }),
-  ).toBeVisible();
-  await page.getByLabel("Sample project").selectOption("Beacon");
-  await expect(
-    header.getByRole("link", {
-      name: "Open sample preview: 1 approved memories and 0 pending review",
-    }),
-  ).toBeVisible();
   await header
-    .getByRole("button", { name: "Switch header to dark appearance" })
+    .getByRole("button", { name: "Switch to dark appearance" })
     .click();
   await expect(page.locator("html")).toHaveAttribute(
     "data-appearance",
     "night",
   );
   await header
-    .getByRole("button", { name: "Switch header to light appearance" })
+    .getByRole("button", { name: "Switch to light appearance" })
     .click();
   await expect(page.locator("html")).toHaveAttribute("data-appearance", "day");
 });

@@ -1,0 +1,64 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:opencontext}",
+            "name": "Debug OpenContextApp",
+            "target": "OpenContextApp",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug OpenContextApp"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:opencontext}",
+            "name": "Release OpenContextApp",
+            "target": "OpenContextApp",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release OpenContextApp"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:opencontext}",
+            "name": "Debug opencontext",
+            "target": "opencontext",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug opencontext"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:opencontext}",
+            "name": "Release opencontext",
+            "target": "opencontext",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release opencontext"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:opencontext}",
+            "name": "Debug opencontext-service",
+            "target": "opencontext-service",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug opencontext-service"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:opencontext}",
+            "name": "Release opencontext-service",
+            "target": "opencontext-service",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release opencontext-service"
+        }
+    ]
+}

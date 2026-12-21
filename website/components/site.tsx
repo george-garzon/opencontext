@@ -22,14 +22,13 @@ import {
   Terminal,
   Sun,
   Moon,
-  Clock3,
   X,
 } from "lucide-react";
 import { AppleMark, MemoryMark, Wordmark } from "./brand";
 import { Dialog } from "./dialog";
-import { ProductPreview } from "./product-preview";
 import { Footer } from "./site-footer";
 import { ClosingCTA } from "./closing-cta";
+import { AgentSetup } from "./agent-setup";
 import { IntegrationCarousel } from "./integration-carousel";
 export { Footer };
 export const repository = "https://github.com/george-garzon/opencontext";
@@ -85,11 +84,9 @@ const reasons = [
 export function Header({
   onGetStarted,
   compact = false,
-  previewSummary = { saved: 3, pending: 2 },
 }: {
   onGetStarted?: () => void;
   compact?: boolean;
-  previewSummary?: { saved: number; pending: number };
 }) {
   const [mobile, setMobile] = useState(false);
   const [daylight, setDaylight] = useState(true);
@@ -100,10 +97,17 @@ export function Header({
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
+  useEffect(() => {
+    setDaylight(document.documentElement.dataset.appearance !== "night");
+  }, []);
   function toggleAppearance() {
     const next = !daylight;
+    const value = next ? "day" : "night";
     setDaylight(next);
-    document.documentElement.dataset.appearance = next ? "day" : "night";
+    document.documentElement.dataset.appearance = value;
+    try {
+      localStorage.setItem("oc-appearance", value);
+    } catch {}
   }
   return (
     <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
@@ -137,25 +141,13 @@ export function Header({
             onClick={toggleAppearance}
             aria-label={
               daylight
-                ? "Switch header to dark appearance"
-                : "Switch header to light appearance"
+                ? "Switch to dark appearance"
+                : "Switch to light appearance"
             }
             aria-pressed={daylight}
           >
             {daylight ? <Moon size={17} /> : <Sun size={17} />}
           </button>
-          <a
-            className="header-memory-reading"
-            href={compact ? "/#demo" : "#demo"}
-            aria-label={`Open sample preview: ${previewSummary.saved} approved memories and ${previewSummary.pending} pending review`}
-          >
-            <span className="header-demo-label">DEMO</span>
-            <MemoryMark width="14" height="16" />
-            <strong>{previewSummary.saved} saved</strong>
-            <span className="header-reading-divider" />
-            <Clock3 size={13} />
-            <span>{previewSummary.pending} to review</span>
-          </a>
           <a
             className="header-repository"
             href={repository}
@@ -216,7 +208,10 @@ function GetStartedDialog({
         Download the app, open the disk image, and drag OpenContext to
         Applications. It runs in your menu bar.
       </p>
-      <a className="button button-dark button-large dialog-download" href={downloadUrl}>
+      <a
+        className="button button-dark button-large dialog-download"
+        href={downloadUrl}
+      >
         <AppleMark />
         Download for Mac
       </a>
@@ -280,17 +275,13 @@ function GetStartedDialog({
 }
 export function HomePage() {
   const [getStarted, setGetStarted] = useState(false);
-  const [previewSummary, setPreviewSummary] = useState({
-    saved: 3,
-    pending: 2,
-  });
   const openDownload = () => setGetStarted(true);
   return (
     <>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <Header onGetStarted={openDownload} previewSummary={previewSummary} />
+      <Header onGetStarted={openDownload} />
       <main id="main">
         <div className="hero-bleed">
           <section className="hero container" aria-labelledby="hero-title">
@@ -334,26 +325,6 @@ export function HomePage() {
                 <i />
                 <span>Local first</span>
               </div>
-              <a
-                href="#demo"
-                className="demo-hint"
-                onClick={() =>
-                  setTimeout(
-                    () =>
-                      document
-                        .querySelector<HTMLButtonElement>(
-                          '.panel-tabs button[role="tab"]',
-                        )
-                        ?.focus({ preventScroll: true }),
-                    450,
-                  )
-                }
-              >
-                <span>
-                  <ArrowUpRight size={13} />
-                </span>
-                Go on, try the preview.
-              </a>
             </div>
             <div className="hero-artwork">
               <img
@@ -413,12 +384,28 @@ export function HomePage() {
             <a className="text-link" href="/docs/">
               See how to get started <ArrowRight size={15} />
             </a>
-            <small>
-              This interactive preview uses sample data. Your real memories stay
-              in the native app.
-            </small>
           </div>
-          <ProductPreview onSummaryChange={setPreviewSummary} />
+          <figure className="app-shots" id="demo">
+            <img
+              className="app-shot app-shot-dark"
+              src="/images/app-panel-dark.png"
+              alt="The OpenContext panel in dark mode"
+              width={380}
+              height={636}
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              className="app-shot app-shot-light"
+              src="/images/app-panel-light.png"
+              alt="The OpenContext menu bar panel for the megaship-expo project: 4 approved memories, 2 suggestions to review, and Claude Code and Codex connected"
+              width={380}
+              height={636}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>The macOS app, in light and dark mode.</figcaption>
+          </figure>
         </section>
         <section
           className="features-section container section-space"
@@ -644,6 +631,7 @@ export function HomePage() {
             </div>
           </div>
         </section>
+        <AgentSetup />
         <section
           className="privacy-section container section-space"
           id="privacy"

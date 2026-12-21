@@ -61,9 +61,9 @@ open artifacts/OpenContext.app`}</code>
               <span>
                 Builds from source are ad hoc signed. For a signed, notarized
                 build, download OpenContext.dmg from GitHub Releases. There is
-                no Homebrew cask or automatic updater yet, so check Releases
-                for new versions. Keep the app in Applications before
-                configuring clients.
+                no Homebrew cask or automatic updater yet, so check Releases for
+                new versions. Keep the app in Applications before configuring
+                clients.
               </span>
             </div>
           </section>

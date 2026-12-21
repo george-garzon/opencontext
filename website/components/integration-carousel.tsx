@@ -27,6 +27,9 @@ export function IntegrationCarousel() {
               {integrations.map(({ name, logo, status }) => (
                 <li className="compatible-tool" key={name}>
                   <img
+                    className={
+                      logo.endsWith("-color") ? undefined : "mono-logo"
+                    }
                     src={`/images/integrations/${logo}.svg`}
                     alt=""
                     width={28}
